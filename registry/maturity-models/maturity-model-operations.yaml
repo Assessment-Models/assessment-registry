@@ -3,18 +3,23 @@ asset_class: assessment
 type: maturity-model
 name: Operations Maturity Model
 description: >-
-  Operations Maturity Model - capability assessment asset. Release 2.0.0 (CR-AM-13) assesses
-  enterprise operations: value-stream & daily operations, capability orchestration, service & process
-  management, workforce & ways of working, technology & infrastructure operations, and strategy alignment
-  with the operating blueprint. Release 1.0.0 assessed incident response, observability, deployment
-  automation, SLOs and SRE practice; both are scored on the canonical v2 band scheme.
+  Operations Maturity Model - capability assessment asset and the parent operational
+  assessment for enterprise operations. Release 3.0.0 (CR-OM-01) assesses nine enterprise-operations
+  dimensions (operating model, operational capabilities, value streams & processes, service & delivery
+  management, people & organization, resources & assets, information & technology, operational governance
+  & resilience, operational performance & value) through dual perspectives on every criterion - Current
+  Operational Realization and Future Operational Readiness - with the transformation gap as a first-class
+  result. 44 sub-dimensions / 132 criteria; canonical L-0 Not Assessed + L-1..L-5 level identifiers with
+  enterprise-operations level semantics; criterion scores preserved at 0/25/50/75/100; marginal-band
+  effort-adjusted value. Releases 2.0.0/2.1.x (six dimensions, 51 criteria) and 1.0.0 (technology
+  operations / SRE) remain benchmarkable through the published migration maps.
 source:
   organization: Assessment-Models
   repository: maturity-model-operations
 release:
-  version: 2.1.1
-  reference: c6da76d5f3db1f9a70dac3b0cfabdc74f4894094
-  commit: c6da76d5f3db1f9a70dac3b0cfabdc74f4894094
+  version: 3.0.0
+  reference: 6c6c8a6613382f49d667996848bd30aee69d146a
+  commit: 6c6c8a6613382f49d667996848bd30aee69d146a
 repository_standard:
   id: AM-MODEL-REPOSITORY-STANDARD
   version: "1.0.1"
@@ -45,50 +50,58 @@ compatibility:
   - runner
   - governance
   declared_axes:
-    scoring: 'The model declares its scoring model: a model-owned five-level scale (maturity/scale.yaml)
-      scored against the canonical v2 band instance dea:maturity-bands-v2 v1.0.0 (non-linear band widths
-      20/25/25/18/12, per-level effort multipliers 1.0-6.0). The v2 line adds a weighted-mean evaluation
-      model (maturity/evaluation.yaml) producing an Operations Index 0-100 with evidence-confidence
-      multipliers.'
+    scoring: 'The model declares its scoring model: a model-owned scale (maturity/scale.yaml) with the
+      L-0 Not Assessed sentinel plus capability levels L-1..L-5 aligned 1:1 with the canonical v2 band
+      ordinals (dea:maturity-bands-v2 v1.0.0, widths 20/25/25/18/12, effort multipliers 1.0-6.0).
+      maturity/evaluation.yaml: criterion scores 0/25/50/75/100 (CR-AM-17 preservation), evidence-confidence
+      multipliers, dual perspectives aggregating to the Operations Index and the Readiness Index, the
+      Transformation Gap (readiness minus maturity), and marginal-band effort-adjusted value
+      EAV(S) = sum(Pk(S)/Mk), max 53.1666666667 (CR-AM-19).'
     vocabulary: 'The model uses the governed OpenDEA vocabulary published in technehub-labs/dea-metamodel;
-      dimension and criterion identifiers carry the dea: namespace. v2 criterion IDs (OPS-D#-SD#-C##)
-      are permanent benchmarking keys.'
-    examples: The model ships a worked scoring example (examples/*.yaml) demonstrating aggregation, canonical
-      band resolution and the effort-adjusted value; the v2 line adds a worked campaign example
-      (campaigns/baseline-vs-target-2026.yaml) demonstrating the benchmark delta format.
+      dimension and criterion identifiers carry the dea: namespace. Criterion IDs are permanent
+      benchmarking keys: v2 ids (OPS-D#-SD#-C##) resolve to v3 homes (OPS-D0#-SD0#-C##) via
+      migrations/v2-to-v3-map.yaml; legacy level identifiers translate only through
+      migrations/scale-v1-to-v2-map.yaml (legacy L0 is never L-0). Sibling-model relationships are
+      declared in touchpoints.yaml v0.3.1 under maturity-touchpoint-contract@0.1.0-draft, with peer
+      mirrors re-mapped to the v3 register.'
+    examples: The model ships a worked scoring example (examples/operations-2026.yaml) demonstrating the
+      nine-dimension weighted aggregation, canonical level/band resolution, marginal-band EAV, the dual
+      perspectives and the transformation gap; the campaign example (campaigns/baseline-vs-target-2026.yaml)
+      demonstrates the baseline-vs-target benchmark format including the readiness delta.
     schema: The model declares its structure in model.yaml (CR-AM-11 §15 contract handshake) validated
       against the published model-manifest.schema.json, its scale in maturity/scale.yaml validated
       against the published maturity-scale.schema.json, and its evidence records against
       maturity/evidence/schema.yaml. Touchpoint declarations live in touchpoints.yaml per CR-AM-13 §5.
-    runner: The model is executed by python scripts/local_validate.py, run in CI by .github/workflows/local-model-ci.yml
-      (Level 1) and the reusable Level 2 contract-conformance workflow from Assessment-Models/assessment-ci.
+    runner: 'The model is executed by python scripts/local_validate.py, run in CI by
+      .github/workflows/local-model-ci.yml (Level 1) and the reusable Level 2 contract-conformance
+      workflow from Assessment-Models/assessment-ci (pinned immutable, assessment-ci workflow @fa812888
+      and dea-metamodel-ref v0.1.0-draft), which includes structural touchpoint validation
+      (assessment-ci CR-AM-21).'
     governance: 'The model declares lifecycle status, owner and steward in maturity/model/*.yaml, and
       change control in CONTRIBUTING.md with semver: MAJOR for a level or band definition change, MINOR
       for a new dimension or criterion, PATCH for clarifications. CR-AM-13 adds the living-program rules:
-      criterion IDs are permanent keys; breaking ID changes require a minor bump and a published migration
-      map (migrations/v1-to-v2-map.yaml).'
+      criterion IDs are permanent keys;
+      breaking ID changes require a model-version bump and a published migration map
+      (migrations/v1-to-v2-map.yaml, migrations/v2-to-v3-map.yaml).'
 notes: >-
-  The canonical model id is dea:maturity-operations. This is the v2 migration
+  The canonical model id is dea:maturity-operations. This remains the migration
   target for the legacy v1-alpha operations instrument (dea-assessment-operations),
-  which remains a separate active asset. Level semantics are carried verbatim
-  from technehub-labs/dea-metamodel assessment-models/maturity/v2-beta/operations.yaml;
-  scoring is model-owned and uses the canonical v2 band instance
-  dea:maturity-bands-v2 v1.0.0.
-  Release 2.0.0 (2026-11-19, PR #7, merge commit fc82783e) established the
-  enterprise-operations scope: six dimensions, 19 sub-dimensions, 51 criteria,
-  questionnaire, evaluation model, evidence schema, blueprint-deduction rules,
-  v1-to-v2 migration map and the initial Handshake & Touchpoint Model.
-  Release 2.1.1 (2026-11-23) is pinned to immutable commit
-  c6da76d5f3db1f9a70dac3b0cfabdc74f4894094. The commit has been verified in
-  the source repository. The previous registry reference v2.0.0 did not resolve
-  to a published tag; the release is now pinned directly to its immutable
-  commit SHA. No v2.1.1 tag is asserted or created.
-  At the 2.1.1 release snapshot, model.yaml declares touchpoints.yaml and the
-  touchpoint artifact is v0.2.2-draft. Subsequent main-branch reconciliation
-  advanced the draft artifact to v0.2.3 with the six peer relationships and
-  explicit mirror declarations. Those post-release draft changes are not part
-  of the pinned 2.1.1 snapshot and remain governed by
-  maturity-touchpoint-contract@0.1.0-draft.
+  which is a separate active asset pending its own scope refresh.
+  Release 3.0.0 (2026-11-30, PR #19, merge commit 6c6c8a66) implements CR-OM-01:
+  nine enterprise-operations dimensions, 44 sub-dimensions, 132 criteria with dual
+  Current-Realization / Future-Readiness perspectives, the Readiness Index and
+  Transformation Gap as first-class results, enterprise-operations level semantics
+  on the canonical L-0 + L-1..L-5 identifiers, preserved criterion scores
+  (0/25/50/75/100 per CR-AM-17) and marginal-band EAV (CR-AM-19). The release is
+  pinned to its immutable commit SHA; no v3.0.0 git tag is asserted or created -
+  tagging remains gated on technehub-labs/dea-metamodel #214 ratification (the
+  scale renumbering CR, formally requested 2026-11-22 on behalf of this
+  portfolio), consistent with the annotation carried in the repository itself.
+  All six peer touchpoint mirrors were re-mapped to the v3 register on 2026-11-30
+  (AO #17, services-delivery #10, technology #10, digital-transformation #18,
+  dt-operationalized #11, modernization #11) and this model's touchpoints.yaml
+  advanced to v0.3.1 (PR #21) recording the reciprocity; those post-release
+  artifact changes are governed by maturity-touchpoint-contract@0.1.0-draft.
   The operations-modernization component remains a separately versioned
   dependency (v1.0.0); model scoring and assessment ownership remain with
   this model. Dependencies listed above remain machine-checked.
